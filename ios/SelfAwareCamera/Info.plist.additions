@@ -1,0 +1,9 @@
+When you create the Xcode project, add these keys to Info.plist
+(or to the target's "Custom iOS Target Properties"):
+
+  NSCameraUsageDescription          : Camera access for object detection
+  NSLocationWhenInUseUsageDescription: Location for event tagging
+  NSMotionUsageDescription          : Gyroscope for motion detection
+  NSAppTransportSecurity            : { NSAllowsArbitraryLoads = YES }   ← only for local-network HTTP testing
+
+Capabilities tab → + Capability → ARKit

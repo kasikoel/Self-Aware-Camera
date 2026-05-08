@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Self-Aware Camera</title>
+<link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+<header>
+  <h1>Self-Aware Camera</h1>
+  <p class="tagline">Browser-based capture · sensor fusion via Python backend</p>
+</header>
+
+<main>
+  <section class="viewport">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </section>
+
+  <section class="controls">
+    <button id="startBtn">Start camera</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <label>
+      Send rate
+      <select id="rate">
+        <option value="500">2 fps</option>
+        <option value="1000" selected>1 fps</option>
+        <option value="2000">0.5 fps</option>
+        <option value="5000">0.2 fps</option>
+      </select>
+    </label>
+    <label>
+      Backend
+      <input id="server" type="text" value="" placeholder="auto (same origin)" />
+    </label>
+    <label class="checkbox">
+      <input id="explainToggle" type="checkbox" checked /> Explain via Claude
+    </label>
+  </section>
+
+  <section class="status">
+    <div class="card">
+      <h3>Sensors</h3>
+      <ul id="sensorList">
+        <li>Camera: <span id="s-camera">idle</span></li>
+        <li>Motion: <span id="s-motion">unknown</span></li>
+        <li>GPS: <span id="s-gps">unknown</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Last detection</h3>
+      <pre id="lastDetection">—</pre>
+    </div>
+  </section>
+
+  <section class="events">
+    <h3>Recent events</h3>
+    <button id="refreshEvents">Refresh</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Class</th>
+          <th>Raw</th>
+          <th>Adj</th>
+          <th>Source</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody id="eventsBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

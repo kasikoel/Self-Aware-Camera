@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+ultralytics>=8.1
+opencv-python-headless>=4.9
+pillow>=10.2
+pydantic>=2.6
+anthropic>=0.40
+python-multipart>=0.0.9
